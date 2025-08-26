@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jogo da Memória Azul</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="start-screen">
+    <h1>Jogo da Memória Azul</h1>
+    <button id="start-btn">Começar Jogo</button>
+  </div>
+
+  <div id="game-container">
+    <div id="stats">
+      <div>Tempo: <span id="timer">60</span>s</div>
+      <div>Pares encontrados: <span id="score">0</span> / 12</div>
+    </div>
+    <div id="board"></div>
+  </div>
+     
+  <div id="game-over-screen">
+    <h1 id="game-over-message">Game Over</h1>
+    <button id="restart-btn">Jogar Novamente</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

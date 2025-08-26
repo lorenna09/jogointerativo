@@ -1,0 +1,148 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background: linear-gradient(135deg, #a3d5ff, #004e92);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #e0f0ff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 10px;
+  text-shadow: 0 0 5px #003366;
+}
+
+#start-screen, #game-over-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+button {
+  background-color: #3399ff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 30px;
+  font-size: 1.3rem;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 10px #2a80e0;
+  transition: background-color 0.3s ease;
+}
+button:hover {
+  background-color: #1a6ed8;
+}
+
+#game-container {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 80vw;
+  max-width: 900px;
+}
+
+#stats {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-shadow: 0 0 4px #002050;
+  margin-bottom: 10px;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-gap: 15px;
+  width: 100%;
+  aspect-ratio: 6 / 4;
+}
+
+/* Carta estilo */
+.card {
+  perspective: 1000px;
+  cursor: pointer;
+  border-radius: 12px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  background-color: transparent;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* quadrado */
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+  border-radius: 12px;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  user-select: none;
+  box-shadow: inset 0 0 15px rgba(0, 75, 160, 0.5);
+}
+
+.card-front {
+  background: linear-gradient(145deg, #004e92, #002f60);
+  color: #aad4ff;
+  transform: rotateY(180deg);
+}
+
+.card-back {
+  background: linear-gradient(145deg, #99cfff, #66aaff);
+  color: #004e92;
+  font-weight: 700;
+  box-shadow: 0 0 8px #0077ff;
+}
+
+/* Animação quando encontrar par */
+.card.matched .card-inner {
+  box-shadow: 0 0 20px 5px #00ffea;
+  animation: pulse 1.2s infinite alternate;
+  cursor: default;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 15px 3px #00fff7; }
+  to { box-shadow: 0 0 25px 8px #00ffd1; }
+}
+
+/* Tela fim */
+#game-over-screen {
+  display: none;
+  color: #cceeff;
+  text-align: center;
+  text-shadow: 0 0 10px #003366;
+}
+
+#game-over-screen button {
+  font-size: 1.5rem;
+  padding: 15px 40px;
+}
